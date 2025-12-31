@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VIP MOD - WINZO 30</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI';}
+body{overflow:hidden;color:white;}
+
+/* Canvas Background */
+#bgCanvas{position:fixed;top:0;left:0;width:100%;height:100%;z-index:-1;background:#0a0014;}
+
+/* Floating & Glow Animations */
+@keyframes floatBox{0%{transform:translateY(-8px);}50%{transform:translateY(8px);}100%{transform:translateY(-8px);}}
+@keyframes glow{0%{text-shadow:0 0 5px #ff00ff;}50%{text-shadow:0 0 25px #ff33aa;}100%{text-shadow:0 0 5px #ff00ff;}}
+@keyframes buttonGlow{0%{box-shadow:0 0 5px #ff00ff,0 0 10px #ff33aa;}50%{box-shadow:0 0 15px #ff33aa,0 0 30px #ff00ff;}100%{box-shadow:0 0 5px #ff00ff,0 0 10px #ff33aa;}}
+@keyframes inputGlow{0%{box-shadow:0 0 5px cyan;}100%{box-shadow:0 0 20px #00ffcc;}}
+@keyframes pulsate{0%{transform:scale(1);}50%{transform:scale(1.05);}100%{transform:scale(1);}}
+@keyframes flicker{0%,19%,21%,23%,25%,54%,56%,100%{opacity:1;}20%,22%,24%,55%{opacity:0.6;}}
+
+/* LOGIN PAGE */
+#loginPage{display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:100vh;padding:20px;position:relative;z-index:1;}
+.container{width:100%;max-width:380px;padding:30px;border-radius:20px;background:rgba(10,0,20,0.85);border:2px solid #ff00ff;box-shadow:0 0 25px #ff00ff;animation:floatBox 3s infinite ease-in-out;display:flex;flex-direction:column;align-items:center;gap:20px;}
+.title{text-align:center;font-size:28px;color:#ff00ff;text-shadow:0 0 15px #ff00ff;animation:flicker 1.5s infinite alternate;}
+.inputBox{width:100%;padding:15px;border-radius:12px;border:2px solid cyan;background:rgba(0,0,0,0.5);font-size:17px;color:white;transition:0.3s;animation:floatBox 3s infinite alternate,inputGlow 2s infinite alternate;}
+.inputBox:focus{border-color:#ff00ff;box-shadow:0 0 15px #ff00ff;}
+.btn{width:100%;padding:16px;border-radius:12px;border:none;font-size:18px;cursor:pointer;transition:0.3s;color:white;font-weight:bold;position:relative;overflow:hidden;animation:pulsate 2s infinite;}
+.loginBtn{background:linear-gradient(90deg,#ff00ff,#ff33aa);animation:buttonGlow 2s infinite alternate,pulsate 2s infinite;}
+.keyBtn{background:linear-gradient(90deg,#00ffcc,#0099ff);animation:buttonGlow 2s infinite alternate,pulsate 2s infinite;}
+
+/* WELCOME PAGE */
+#welcomeTitle{text-align:center;font-size:32px;color:#ff00ff;text-shadow:0 0 15px #ff00ff;margin-top:20px;animation:glow 2s infinite alternate;}
+#welcomeImage img{width:120px;height:120px;border-radius:50%;border:3px solid #ff00ff;box-shadow:0 0 20px #ff33aa;animation:floatBox 3s infinite alternate;}
+
+/* Prediction Box */
+.predictionBox{width:90%;max-width:400px;margin:25px auto;padding:30px;background:rgba(0,0,0,0.90);border:3px solid cyan;border-radius:18px;text-align:center;font-size:22px;box-shadow:0 0 25px cyan;animation:floatBox 3s infinite alternate;}
+.predictionBox input{width:80px;padding:10px;font-size:22px;text-align:center;border-radius:12px;border:none;background:#111;color:white;animation:inputGlow 2s infinite alternate;}
+.predictionBox .result{margin-top:20px;font-size:28px;color:#ff00ff;text-shadow:0 0 10px #ff00ff;font-weight:bold;animation:glow 1.5s infinite alternate;}
+
+/* Bottom Bar */
+.bottomBar{position:fixed;bottom:0;width:100%;height:65px;display:flex;justify-content:space-around;align-items:center;background:linear-gradient(90deg,#310031,#000014);border-top:3px solid #ff00ff;transition:0.5s;}
+.tab{width:50%;text-align:center;font-size:22px;cursor:pointer;font-weight:bold;line-height:65px;transition:0.3s;animation:pulsate 2s infinite, buttonGlow 2s infinite alternate;}
+.activeTab{background:linear-gradient(90deg,#ff00ff,#ff33aa);color:black;animation:glow 2s infinite alternate;}
+iframe{width:100%;height:88vh;border:none;border-radius:12px;}
+</style>
+</head>
+<body>
+
+<!-- Particle Canvas -->
+<canvas id="bgCanvas"></canvas>
+
+<!-- LOGIN PAGE -->
+<div id="loginPage">
+  <div class="container">
+    <h2 class="title">RAAJ VIP HACK </h2>
+    <input id="passwordInput" type="password" class="inputBox" placeholder="Enter Password">
+    <button class="btn loginBtn" onclick="checkLogin()">LOGIN</button>
+    <button class="btn keyBtn" onclick="getKey()">GET KEY</button>
+  </div>
+</div>
+
+<!-- WELCOME PAGE -->
+<div id="welcomeTitle" style="display:none;">WELCOME TO VIP MOD</div>
+<div id="welcomeImage" style="display:none;">
+  <img src="https://ibb.co/d0f7jG31" alt="VIP Image">
+</div>
+
+<div id="welcomePage" style="display:none;">
+  <div class="predictionBox">
+    <p>Enter 3-digit number:</p>
+    <input type="text" id="threeDigit" maxlength="3" placeholder="e.g. 495">
+    <div class="result" id="bsResult">--</div>
+  </div>
+</div>
+
+<div id="gamePage" style="display:none;">
+  <iframe src="https://www.in977.com/#/register?invitationCode=387267070929"></iframe>
+</div>
+
+<div class="bottomBar">
+  <div class="tab activeTab" id="hackTab" onclick="openHack()">HACK</div>
+  <div class="tab" id="gameTab" onclick="openGame()">GAME</div>
+</div>
+
+<script>
+// LOGIN SYSTEM
+let isLoggedIn=false;
+function checkLogin(){
+  let pass=document.getElementById("passwordInput").value;
+  if(pass==="Raaj666"){
+    document.getElementById("loginPage").style.display="none";
+    document.getElementById("welcomePage").style.display="block";
+    document.getElementById("welcomeTitle").style.display="block";
+    document.getElementById("welcomeImage").style.display="block";
+    isLoggedIn=true;
+  }else{alert("PASSWORD GALAT HA !");}
+}
+
+// ✅ UPDATED GET KEY — DIRECT TELEGRAM OPEN
+function getKey(){
+  window.open("https://t.me/maxbroh", "_blank");
+}
+
+function openGame(){
+  if(!isLoggedIn){alert("Login first!");return;}
+  document.getElementById("welcomePage").style.display="none";
+  document.getElementById("gamePage").style.display="block";
+  document.getElementById("welcomeTitle").style.display="none";
+  document.getElementById("welcomeImage").style.display="none";
+  document.getElementById("hackTab").classList.remove("activeTab");
+  document.getElementById("gameTab").classList.add("activeTab");
+}
+
+function openHack(){
+  if(!isLoggedIn){alert("Login first!");return;}
+  document.getElementById("welcomePage").style.display="block";
+  document.getElementById("gamePage").style.display="none";
+  document.getElementById("welcomeTitle").style.display="block";
+  document.getElementById("welcomeImage").style.display="block";
+  document.getElementById("gameTab").classList.remove("activeTab");
+  document.getElementById("hackTab").classList.add("activeTab");
+}
+
+// BIG/SMALL Prediction
+const input=document.getElementById("threeDigit");
+const result=document.getElementById("bsResult");
+let lastNumber="";
+input.addEventListener("input",()=>{
+  const val=input.value;
+  if(val.length===3){
+    if(val===lastNumber){result.textContent="--"; return;}
+    lastNumber=val;
+    const digits=val.split("");
+    if(digits[0]===digits[1] && digits[1]===digits[2]){result.textContent="--"; return;}
+    const sum=digits.reduce((a,b)=>parseInt(a)+parseInt(b),0);
+    result.textContent=sum>=10?"BIG":"SMALL";
+  }else{result.textContent="--";}
+});
+
+// PARTICLE BACKGROUND
+const canvas=document.getElementById("bgCanvas");
+const ctx=canvas.getContext("2d");
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+window.addEventListener("resize",()=>{canvas.width=window.innerWidth;canvas.height=window.innerHeight;});
+
+const particles=[];
+for(let i=0;i<80;i++){
+  particles.push({x:Math.random()*canvas.width,y:Math.random()*canvas.height,r:Math.random()*2+1,sx:(Math.random()-0.5)*1.5,sy:(Math.random()-0.5)*1.5});
+}
+
+function draw(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  for(let p of particles){
+
+ctx.beginPath();
+    ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    ctx.fillStyle="white";
+    ctx.fill();
+  }
+  for(let i=0;i<particles.length;i++){
+    for(let j=i+1;j<particles.length;j++){
+      const dx=particles[i].x-particles[j].x;
+      const dy=particles[i].y-particles[j].y;
+      const dist=Math.sqrt(dx*dx+dy*dy);
+      if(dist<100){
+        ctx.beginPath();
+        ctx.strokeStyle="rgba(255,255,255,"+(1-dist/100)+")";
+        ctx.lineWidth=1;
+        ctx.moveTo(particles[i].x,particles[i].y);
+        ctx.lineTo(particles[j].x,particles[j].y);
+        ctx.stroke();
+      }
+    }
+  }
+  for(let p of particles){
+    p.x+=p.sx; p.y+=p.sy;
+    if(p.x<0||p.x>canvas.width)p.sx*=-1;
+    if(p.y<0||p.y>canvas.height)p.sy*=-1;
+  }
+  requestAnimationFrame(draw);
+}
+draw();
+</script>
+
+</body>
+</html>
